@@ -5,6 +5,7 @@
 /public/storage
 /storage/*.key
 /vendor
+/imobi_app/vendor/
 .env
 .env.backup
 .env.production
