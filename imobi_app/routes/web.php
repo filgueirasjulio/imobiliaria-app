@@ -17,6 +17,11 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// Auth frontend routes
+Route::view('/login', 'auth.login');
+Route::view('/register', 'auth.register');
+Route::view('/dashboard', 'dashboard.index');
+
 // Basic OpenAPI docs endpoint (placeholder for l5-swagger)
 Route::get('/docs', function () {
         $path = public_path('docs/openapi.json');
@@ -52,4 +57,9 @@ Route::get('/docs/ui', function () {
 HTML;
 
         return response($html);
+});
+
+
+Route::group(['prefix' => 'admin'], function () {
+    Voyager::routes();
 });
